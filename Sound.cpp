@@ -87,16 +87,15 @@ static void PwmHandler()
         if (channel.volume != 0) {
             channel.denom -= StandardToneCycle;
             if (channel.denom < 0) {
-                sum += static_cast<uint16_t>(channel.wave[channel.offset]) * channel.volume;
                 if (channel.offset++ >= ToneSampleCount) {
                     channel.offset = 0;
                 }
                 channel.denom += channel.cycle;
             }
+            sum += static_cast<uint16_t>(channel.wave[channel.offset]) * channel.volume;
         }
     }
     if (effectVolume != 0) {
-        // gpio_put(16, true);
         auto offset = (effectOffset / 32) % EffectSampleCount;
         sum += effectWave[offset] * effectVolume;
         effectOffset += effectStep;
