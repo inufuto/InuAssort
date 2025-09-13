@@ -36,9 +36,10 @@ pico_sdk_init()
 add_executable(assort 
     assort.cpp
     #
-    Ntsc.cpp Vram.cpp Color.cpp Sound.cpp ScanKeys.cpp Timer.cpp Sound.cpp
-    Print.cpp Menu.cpp
+    Ntsc.cpp Vram.cpp Color.cpp Sound.cpp ScanKeys.cpp Timer.cpp Sound.cpp Sprite.cpp
+    Print.cpp Menu.cpp Math.cpp
 )
+add_subdirectory(cracky)
 
 pico_set_program_name(assort "assort")
 pico_set_program_version(assort "1.0")

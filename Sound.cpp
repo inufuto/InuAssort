@@ -15,21 +15,18 @@ static const uint16_t cycles[] = {
     506,477,451,425,402,379,358,338,319,301,284,268,253,239,225,213,201,189,179,169,159,150,142,134,126,119,113,106,100,95,89,84,80,75,71,67,63,60,56,53
 };
 const uint8_t SquareWave[] = {
-    // SquareWave
 	254,254,254,254,254,254,254,254,
 	254,254,254,254,254,254,254,254,
 	0,0,0,0,0,0,0,0,
 	0,0,0,0,0,0,0,0,
 };
-static const uint8_t wave2[] = {
-	// BassWave
+const uint8_t BassWave[] = {
 	254,245,219,183,145,110,81,56,
 	35,18,5,0,5,18,35,50,
 	55,50,35,18,5,0,5,18,
 	35,56,81,110,145,183,219,245,
 };
-static const uint8_t wave3[] = {
-	// PianoWave
+const uint8_t PianoWave[] = {
 	254,238,204,172,150,128,104,84,
 	74,65,50,36,32,33,25,9,
 	0,9,25,33,32,36,50,65,
@@ -66,7 +63,7 @@ struct Channel {
     volatile uint8_t noteLength;
 };
 
-int Tempo = 120;
+int Tempo;
 static bool enabled = false;
 static Channel soundChannels[ChannelCount];
 static volatile int time;
@@ -186,13 +183,16 @@ void SoundHandler()
 }
 
 
-static void StartMelody(int index, const uint8_t *pMelody)
+void StartMelody(int index, const uint8_t *pMelody)
 {
+    auto e = enabled;
+    enabled = false;
     soundChannels[index].pMelodyStart = soundChannels[index].pMelodyCurrent = pMelody;
     soundChannels[index].noteLength = 1;
+    enabled = e;
 }
 
-static void WaitChannel(int index, const uint8_t *pMelody)
+void WaitMelody(int index, const uint8_t *pMelody)
 {
     enabled = false;
     StartMelody(index, pMelody);
@@ -200,13 +200,6 @@ static void WaitChannel(int index, const uint8_t *pMelody)
     while (soundChannels[index].pMelodyCurrent != 0) {
         tuh_task();
     }
-}
-
-static void StartMelody(const uint8_t *pMelody)
-{
-    enabled = false;
-    StartMelody(0, pMelody);
-    enabled = true;
 }
 
 void StartBGM(const uint8_t *pNotes1, const uint8_t *pNotes2)
@@ -236,7 +229,7 @@ void Sound_Beep()
     static const uint8_t notes[] = {
         1,A4, 0
     };
-    WaitChannel(0, notes);
+    WaitMelody(0, notes);
 }
 
 // void StartEffect()

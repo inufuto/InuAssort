@@ -1,4 +1,4 @@
-extern const uint8_t AsciiPattern[];
-extern const uint8_t LogoPattern[];
+#pragma once
+#include <stdint.h>
 
 extern void RunMenu();

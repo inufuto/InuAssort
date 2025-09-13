@@ -1,11 +1,20 @@
 #pragma once
+#include <stdint.h>
 #include "Config.h"
 
 extern const uint8_t SquareWave[];
+extern const uint8_t BassWave[];
+extern const uint8_t PianoWave[];
+extern int Tempo;
 
 extern void InitSound();
 extern void SetWave(int index, const uint8_t* pWave);
 extern void SoundHandler();
+
+extern void StartMelody(int index, const uint8_t *pMelody);
+extern void WaitMelody(int index, const uint8_t *pMelody);
+extern void StartBGM(const uint8_t *pNotes1, const uint8_t *pNotes2);
+extern void StopBGM();
 
 extern void Sound_Beep();
 // extern void StartEffect();

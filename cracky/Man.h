@@ -1,0 +1,12 @@
+#include "Movable.h"
+
+namespace cracky {
+
+extern Movable Man;
+
+extern void InitMan();
+extern void FallMan();
+extern void MoveMan();
+extern void LooseMan();
+
+}

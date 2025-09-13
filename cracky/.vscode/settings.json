@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "*.bat": "bat",
+        "*.asm": "z80-asm",
+        "cstring": "cpp"
+    }
+}

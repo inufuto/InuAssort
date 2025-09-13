@@ -1,3 +1,5 @@
+#include <stdint.h>
+
 constexpr uint8_t Keys_Left = 0x01;
 constexpr uint8_t Keys_Right = 0x02;
 constexpr uint8_t Keys_DirX = Keys_Left | Keys_Right;

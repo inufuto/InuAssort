@@ -7,6 +7,7 @@
 #include "Ntsc.h"
 #include "Color.h"
 #include "Sound.h"
+#include "Timer.h"
 
 static constexpr auto XResolution = TileWidth * VramWidth;
 static constexpr auto YResolution = TileHeight * VramHeight;
@@ -157,8 +158,6 @@ inline uint32_t InterruptBit(int channel)
 
 static void Handler()
 {
-    extern uint8_t TimerCount;
-
     volatile auto status = dma_hw->ints0;
     dma_hw->ints0 = status; // Clear IRQ
 
@@ -237,14 +236,4 @@ void InitializeColors(const uint8_t* pPaletteValues)
         auto b = *pSource++;
 		colors[i].SetRgb(r, g, b);
 	}
-}
-
-
-
-void ShowSprite(uint8_t index, uint8_t x, uint8_t y, uint8_t pattern)
-{
-    auto& sprite = SpriteAttributes[index];
-    sprite.x = x;
-    sprite.y = y;
-    sprite.pattern = pattern;
 }
