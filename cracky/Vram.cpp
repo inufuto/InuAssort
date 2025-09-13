@@ -23,13 +23,26 @@ extern const uint8_t ColorPattern[];
 extern const uint8_t SpritePattern[];
 
 
-void InitVram() {
-    auto c = MakeTileMono(Char_Ascii, AsciiPattern, 64, 7);
-    c = MakeTileMono(c, LogoPattern, 16, 10);
+void InitVram() 
+{
+    auto c = MakeTileMono(Char_Ascii, ::AsciiPattern, 64, 7);
+    c = MakeTileMono(c, ::LogoPattern, 16, 10);
     c = MakeTileMono(c, MonoPattern, ColorElements);
     MakeTileColor(c, ColorPattern, Char_End - Char_Color);
 
     memcpy(::SpritePattern, cracky::SpritePattern, SpritePatternSize * Pattern_End);
+}
+
+ptr<byte> Put2C(ptr<byte> pVram, byte c)
+{
+    for (auto i = 0; i < 2; ++i) {
+        for (auto j = 0; j < 2; ++j) {
+            pVram = Put(pVram, c);
+            ++c;
+        }
+        pVram += VramWidth - 2 * VramStep;
+    }
+    return pVram - VramRowSize * 2 + 2 * VramStep;
 }
 
 }

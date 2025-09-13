@@ -1,11 +1,12 @@
+#include <cstring>
 #include "Menu.h"
 #include "Ntsc.h"
-#include "Vram.h"
 #include "Sound.h"
 #include "ScanKeys.h"
 #include "Sound.h"
-#include "Print.h"
+#include "Sprite.h"
 #include "cracky/Main.h"
+#include "antiair/Main.h"
 
 static const uint8_t PaletteValues[] = {
     0x00, 0x00, 0x00, 0x5f, 0x3f, 0xdf, 0xff, 0x00,
@@ -31,7 +32,9 @@ static int TopIndex;
 static int SelectedIndex;
 
 static const MenuItem MenuItems[] = {
+    { "ANTIAIR  ", &antiair::Main },
     { "CRACKY   ", &cracky::Main },
+    { "ANTIAIR  ", &antiair::Main },
     { "ANTIAIR1 ", Dummy },
     { "ANTIAIR2 ", Dummy },
     { "ANTIAIR3 ", Dummy },
@@ -51,6 +54,25 @@ static const MenuItem MenuItems[] = {
     { "ANTIAIR17", Dummy },
 };
 constexpr auto ItemCount = sizeof(MenuItems) / sizeof(MenuItem);
+
+inline ptr<byte> Put(ptr<byte> pVram, byte c) {
+    *pVram++ = c;
+    return pVram;
+}
+
+inline ptr<byte> PrintC(ptr<byte> pVram, byte c) {
+    return Put(pVram, c - 0x20);
+}
+
+static ptr<byte> PrintS(ptr<byte> pVram, constptr<char> p)
+{
+    byte c;
+    while ((c = *p) != 0) {
+        pVram = PrintC(pVram, c);
+        ++p;
+    }
+    return pVram;
+}
 
 static void ShowMenu()
 {
@@ -72,7 +94,7 @@ void RunMenu()
     loop:
     InitializeColors(PaletteValues);
 	MakeTileMono(0, AsciiPattern, 0x40, 7);
-    ClearScreen();
+    memset(Vram, 0, VramWidth * VramHeight);
     PrintS(Vram + Left / 2 * VramStep, "SELECT TITLE AND PUSH SPACE KEY");
     while (true) {
         ShowMenu();
@@ -102,6 +124,9 @@ void RunMenu()
             else if ((key & (Keys_Button0 | Keys_Button1)) != 0) {
                 while (ScanKeys() != 0);
                 (*MenuItems[SelectedIndex].entry)();
+                StopBGM();
+                HideAllSprites();
+                goto loop;
             }
         }
     }

@@ -9,6 +9,16 @@
 
 namespace cracky {
 
+static ptr<byte> PrintS(ptr<byte> pVram, constptr<char> p)
+{
+    byte c;
+    while ((c = *p) != 0) {
+        pVram = PrintC(pVram, c);
+        ++p;
+    }
+    return pVram;
+}
+
 void PrintStatus() 
 {
     PrintS(Vram + VramRowSize * 1 + 32 * VramStep, "SCORE"); 

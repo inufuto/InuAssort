@@ -1,6 +1,8 @@
 #include "Print.h"
 #include "Vram.h"
 
+namespace antiair {
+
 static bool zeroVisible;
 static byte byteValue;
 static word wordValue;
@@ -74,11 +76,13 @@ ptr<byte> PrintNumber5(ptr<byte> pVram, word w) {
     return pVram;
 }
 
-ptr<byte> PrintNumber3(ptr<byte> pVram, word w) {
-    zeroVisible = false;
-    wordValue = w;
-    pVram = PrintDigitW(pVram, 100);
-    pVram = PrintDigitW(pVram, 10);
-    pVram = PrintC(pVram, wordValue + '0');
-    return pVram;
+// ptr<byte> PrintNumber3(ptr<byte> pVram, word w) {
+//     zeroVisible = false;
+//     wordValue = w;
+//     pVram = PrintDigitW(pVram, 100);
+//     pVram = PrintDigitW(pVram, 10);
+//     pVram = PrintC(pVram, wordValue + '0');
+//     return pVram;
+// }
+
 }

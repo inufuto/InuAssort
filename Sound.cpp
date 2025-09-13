@@ -32,6 +32,12 @@ const uint8_t PianoWave[] = {
 	0,9,25,33,32,36,50,65,
 	74,84,104,128,150,172,204,238,
 };
+const uint8_t Lead2Wave[] = {
+	203,160,75,22,17,23,17,10,
+	11,10,6,4,4,3,0,0,
+	2,0,0,3,4,4,6,10,
+	11,10,17,23,17,22,75,160,
+};
 static uint8_t effectWave[] = {
 	91,220,105,97,4,223,115,113,
 	34,233,99,83,57,186,151,223,
@@ -69,6 +75,7 @@ static Channel soundChannels[ChannelCount];
 static volatile int time;
 static volatile uint16_t effectOffset;
 static volatile uint8_t effectVolume;
+static volatile uint8_t effectStep = 1;
 
 static void PwmHandler()
 {
@@ -92,7 +99,7 @@ static void PwmHandler()
         // gpio_put(16, true);
         auto offset = (effectOffset / 32) % EffectSampleCount;
         sum += effectWave[offset] * effectVolume;
-        ++effectOffset;
+        effectOffset += effectStep;
     }
     auto level = sum / (ChannelCount / 2.5) / MaxVolume;
     if (level >= PwmWrap) {
@@ -232,10 +239,28 @@ void Sound_Beep()
     WaitMelody(0, notes);
 }
 
-// void StartEffect()
-// {
-//     enabled = false;
-//     effectVolume = MaxVolume * 3 / 2;
-//     effectOffset = 0;
-//     enabled = true;
-// }
+void Sound_Fire()
+{
+    static const uint8_t notes[] = {
+        1,C5, 1,A4S, 1,G4S, 1,F4S, 0
+    };
+    StartMelody(0, notes);
+}
+
+void Sound_SmallBang()
+{
+    enabled = false;
+    effectStep = 2;
+    effectVolume = MaxVolume * 3 / 2;
+    effectOffset = 0;
+    enabled = true;
+}
+
+void Sound_LargeBang()
+{
+    enabled = false;
+    effectStep = 1;
+    effectVolume = MaxVolume * 3 / 2;
+    effectOffset = 0;
+    enabled = true;
+}

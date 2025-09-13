@@ -5,6 +5,7 @@
 extern const uint8_t SquareWave[];
 extern const uint8_t BassWave[];
 extern const uint8_t PianoWave[];
+extern const uint8_t Lead2Wave[];
 extern int Tempo;
 
 extern void InitSound();
@@ -17,7 +18,9 @@ extern void StartBGM(const uint8_t *pNotes1, const uint8_t *pNotes2);
 extern void StopBGM();
 
 extern void Sound_Beep();
-// extern void StartEffect();
+extern void Sound_Fire();
+extern void Sound_SmallBang();
+extern void Sound_LargeBang();
 
 constexpr auto N8 = 6;
 constexpr auto N8L = 8;

@@ -1,0 +1,83 @@
+#pragma once
+
+namespace antiair {
+
+constexpr auto Char_Space = 0x0;
+constexpr auto Char_Ascii = 0x0;
+constexpr auto Char_Logo = 0x40;
+constexpr auto Char_Fence = 0x50;
+constexpr auto Char_Color = 0x51;
+constexpr auto Char_Remain = 0x51;
+constexpr auto Char_Block = 0x55;
+constexpr auto Char_BlockA = 0x55;
+constexpr auto Char_BlockB = 0x59;
+constexpr auto Char_BlockC = 0x5D;
+constexpr auto Char_Ufo = 0x61;
+constexpr auto Char_UfoOS00 = 0x61;
+constexpr auto Char_UfoOS01 = 0x62;
+constexpr auto Char_UfoO3S3 = 0x63;
+constexpr auto Char_UfoO010 = 0x64;
+constexpr auto Char_UfoO011 = 0x65;
+constexpr auto Char_UfoO012 = 0x66;
+constexpr auto Char_UfoO013 = 0x67;
+constexpr auto Char_UfoO120 = 0x68;
+constexpr auto Char_UfoO121 = 0x69;
+constexpr auto Char_UfoO122 = 0x6A;
+constexpr auto Char_UfoO123 = 0x6B;
+constexpr auto Char_UfoO230 = 0x6C;
+constexpr auto Char_UfoO231 = 0x6D;
+constexpr auto Char_UfoO232 = 0x6E;
+constexpr auto Char_UfoO233 = 0x6F;
+constexpr auto Char_UfoOS40 = 0x70;
+constexpr auto Char_UfoOS41 = 0x71;
+constexpr auto Char_UfoO7S3 = 0x72;
+constexpr auto Char_UfoO451 = 0x73;
+constexpr auto Char_UfoO452 = 0x74;
+constexpr auto Char_UfoO453 = 0x75;
+constexpr auto Char_UfoO670 = 0x76;
+constexpr auto Char_UfoO671 = 0x77;
+constexpr auto Char_UfoO672 = 0x78;
+constexpr auto Char_UfoO673 = 0x79;
+constexpr auto Char_UfoA450 = 0x7A;
+constexpr auto Char_UfoA451 = 0x7B;
+constexpr auto Char_UfoA452 = 0x7C;
+constexpr auto Char_UfoA453 = 0x7D;
+constexpr auto Char_UfoA560 = 0x7E;
+constexpr auto Char_UfoA561 = 0x7F;
+constexpr auto Char_UfoA562 = 0x80;
+constexpr auto Char_UfoA563 = 0x81;
+constexpr auto Char_UfoA671 = 0x82;
+constexpr auto Char_UfoA672 = 0x83;
+constexpr auto Char_UfoA673 = 0x84;
+constexpr auto Char_UfoB450 = 0x85;
+constexpr auto Char_UfoB451 = 0x86;
+constexpr auto Char_UfoB452 = 0x87;
+constexpr auto Char_UfoB453 = 0x88;
+constexpr auto Char_UfoB560 = 0x89;
+constexpr auto Char_UfoB561 = 0x8A;
+constexpr auto Char_UfoB562 = 0x8B;
+constexpr auto Char_UfoB563 = 0x8C;
+constexpr auto Char_UfoB672 = 0x8D;
+constexpr auto Char_UfoB673 = 0x8E;
+constexpr auto Char_UfoC450 = 0x8F;
+constexpr auto Char_UfoC451 = 0x90;
+constexpr auto Char_UfoC452 = 0x91;
+constexpr auto Char_UfoC453 = 0x92;
+constexpr auto Char_UfoC560 = 0x93;
+constexpr auto Char_UfoC561 = 0x94;
+constexpr auto Char_UfoC562 = 0x95;
+constexpr auto Char_UfoC563 = 0x96;
+constexpr auto Char_UfoC673 = 0x97;
+constexpr auto Char_End = 0x98;
+
+constexpr auto Pattern_Cannon = 0;
+constexpr auto Pattern_CannonOn = 0;
+constexpr auto Pattern_CannonOff = 1;
+constexpr auto Pattern_Bullet = 2;
+constexpr auto Pattern_Block = 3;
+constexpr auto Pattern_Bang = 6;
+constexpr auto Pattern_SmallBang = 6;
+constexpr auto Pattern_LargeBang = 7;
+constexpr auto Pattern_End = 11;
+
+}
