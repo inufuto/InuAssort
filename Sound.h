@@ -7,14 +7,7 @@ extern void InitSound();
 extern void SetWave(int index, const uint8_t* pWave);
 extern void SoundHandler();
 
-extern void Sound_Loose();
-extern void Sound_Hit();
 extern void Sound_Beep();
-extern void Sound_Start();
-extern void Sound_Clear();
-extern void Sound_GameOver();
-extern void StartBGM(const uint8_t *pNotes1, const uint8_t *pNotes2);
-extern void StopBGM();
 // extern void StartEffect();
 
 constexpr auto N8 = 6;

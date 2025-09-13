@@ -32,6 +32,15 @@ void ClearScreen()
     }
 }
 
+ptr<byte> PrintS(ptr<byte> pVram, constptr<char> p)
+{
+    byte c;
+    while ((c = *p) != 0) {
+        pVram = PrintC(pVram, c);
+        ++p;
+    }
+    return pVram;
+}
 
 void Put2C(ptr<byte> pVram, byte c)
 {

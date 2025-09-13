@@ -7,7 +7,6 @@
 #include "Ntsc.h"
 #include "Color.h"
 #include "Sound.h"
-#include "ScanKeys.h"
 
 static constexpr auto XResolution = TileWidth * VramWidth;
 static constexpr auto YResolution = TileHeight * VramHeight;
@@ -16,7 +15,7 @@ static constexpr auto SamplesPerRaster = 908; // 227 * 4
 static constexpr auto PwmCycle = Config::SystemClock * 1000 / 14318181;
 static constexpr auto RasterCount = 262;
 static constexpr auto VSyncRasterCount = 10;
-static constexpr auto BlankingRasterCount = 26 + 4;
+static constexpr auto BlankingRasterCount = 24 + (26 - VramHeight) * TileHeight;
 static constexpr auto HSyncLength = 68; // Approximately 4.7μsec
 static constexpr auto HStartPosition = HSyncLength + 120;
 
@@ -27,7 +26,6 @@ static volatile uint16_t currentRaster;
 static volatile int currentY;
 static volatile uint8_t* pTileRow;
 static volatile int yMod;
-
 
 
 uint8_t Vram[VramWidth * VramHeight];

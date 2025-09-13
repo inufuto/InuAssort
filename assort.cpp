@@ -1,5 +1,8 @@
 #include "pico/stdlib.h"
 #include "Ntsc.h"
+#include "ScanKeys.h"
+#include "Menu.h"
+#include "Sound.h"
 
 static const uint8_t PaletteValues[] = {
 	0x00, 0x00, 0x00, 0x5f, 0x3f, 0xdf, 0xff, 0x00,
@@ -48,6 +51,8 @@ static const uint8_t AsciiPattern[] = {
 
 int main()
 {
+    InitKeys();
+    InitSound();
     InitNtsc();
     InitializeColors(PaletteValues);
 	MakeTileMono(0, AsciiPattern, 0x40, 7);
@@ -65,8 +70,6 @@ int main()
 		pVram += VramWidth * 2 - VramWidth;
 		if (i >= 0x100) break;
     }
-
-    while (true) {
-        sleep_ms(1000);
-    }
+	RunMenu();
+    while (true);
 }

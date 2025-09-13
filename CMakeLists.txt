@@ -33,8 +33,11 @@ project(assort C CXX ASM)
 # Initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
 
-add_executable(assort assort.cpp
-    Ntsc.cpp Vram.cpp Color.cpp Sound.cpp ScanKeys.cpp Timer.cpp
+add_executable(assort 
+    assort.cpp
+    #
+    Ntsc.cpp Vram.cpp Color.cpp Sound.cpp ScanKeys.cpp Timer.cpp Sound.cpp
+    Print.cpp Menu.cpp
 )
 
 pico_set_program_name(assort "assort")

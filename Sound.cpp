@@ -67,7 +67,7 @@ struct Channel {
 };
 
 int Tempo = 120;
-static bool enabled;
+static bool enabled = false;
 static Channel soundChannels[ChannelCount];
 static volatile int time;
 static volatile uint16_t effectOffset;
@@ -114,7 +114,6 @@ void InitSound()
     }
     effectVolume = 0;
     time = 0;
-    enabled = true;
 
     gpio_set_function(Config::Gpio::Sound, GPIO_FUNC_PWM);
     auto pwmSlice = pwm_gpio_to_slice_num(Config::Gpio::Sound);
@@ -131,6 +130,8 @@ void InitSound()
     irq_set_priority(PWM_IRQ_WRAP, 0x40);
     irq_set_exclusive_handler(PWM_IRQ_WRAP, PwmHandler);
     irq_set_enabled(PWM_IRQ_WRAP, true);
+
+    enabled = true;
 }
 
 void SetWave(int index, const uint8_t* pWave)
@@ -228,6 +229,14 @@ void StopBGM()
     StopMelody(1);
     StopMelody(2);
     enabled = true;
+}
+
+void Sound_Beep()
+{
+    static const uint8_t notes[] = {
+        1,A4, 0
+    };
+    WaitChannel(0, notes);
 }
 
 // void StartEffect()

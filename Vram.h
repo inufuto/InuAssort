@@ -21,4 +21,5 @@ inline ptr<byte> VramPtr(byte x, byte y) {
 inline ptr<byte> PrintC(ptr<byte> pVram, byte c) {
     return Put(pVram, c - 0x20);
 }
+extern ptr<byte> PrintS(ptr<byte> pVram, constptr<char> p);
 extern void Put2C(ptr<byte> pVram, byte c);

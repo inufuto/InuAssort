@@ -10,3 +10,4 @@ constexpr uint8_t Keys_Button1 = 0x20;
 
 extern void InitKeys();
 extern uint8_t ScanKeys();
+extern bool ScanStop();
