@@ -25,6 +25,8 @@ extern const uint8_t SpritePattern[];
 
 void InitVram() 
 {
+    InitializeColors(PaletteValues);
+    
     auto c = MakeTileMono(Char_Ascii, ::AsciiPattern, 64, 7);
     c = MakeTileMono(c, ::LogoPattern, 16, 10);
     c = MakeTileMono(c, MonoPattern, ColorElements);
