@@ -24,5 +24,4 @@ inline ptr<byte> PrintC(ptr<byte> pVram, byte c) {
 
 extern ptr<byte> Put2C(ptr<byte> pVram, byte c);
 
-
 }

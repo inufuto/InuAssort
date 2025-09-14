@@ -250,10 +250,10 @@ void MoveUfos()
         auto center =
             (UfoRowCenterX + WindowWidth / 2)
             - UnitWidth * ColumnCount / 2;
-        if ((byte)(center + LeftSpace) == 0) {
+        if (static_cast<byte>(center + LeftSpace) == 0) {
            UfoDirection = 1;
         }
-        else if ((byte)(center + RightEnd) >= WindowWidth) {
+        else if (static_cast<byte>(center + RightEnd) >= WindowWidth) {
             UfoDirection = -1;
         }
         {

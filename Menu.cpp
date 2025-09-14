@@ -7,6 +7,7 @@
 #include "Sprite.h"
 #include "cracky/Main.h"
 #include "antiair/Main.h"
+#include "neuras/Main.h"
 
 static const uint8_t PaletteValues[] = {
     0x00, 0x00, 0x00, 0x5f, 0x3f, 0xdf, 0xff, 0x00,
@@ -32,10 +33,10 @@ static int TopIndex;
 static int SelectedIndex;
 
 static const MenuItem MenuItems[] = {
-    { "ANTIAIR  ", &antiair::Main },
+    { "NEURAS   ", &neuras::Main },
     { "CRACKY   ", &cracky::Main },
     { "ANTIAIR  ", &antiair::Main },
-    { "ANTIAIR1 ", Dummy },
+    { "NEURAS   ", &neuras::Main },
     { "ANTIAIR2 ", Dummy },
     { "ANTIAIR3 ", Dummy },
     { "ANTIAIR4 ", Dummy },

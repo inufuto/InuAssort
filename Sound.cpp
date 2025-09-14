@@ -238,6 +238,14 @@ void Sound_Beep()
     WaitMelody(0, notes);
 }
 
+void Sound_Loose()
+{
+    static const uint8_t notes[] = {
+        1,A3, 0
+    };
+    WaitMelody(0, notes);
+}
+
 void Sound_Fire()
 {
     static const uint8_t notes[] = {
