@@ -19,4 +19,5 @@ inline void ShowSprite(ptr<Movable> pMovable, byte pattern)
 inline void HideSprite(uint8_t index) {
     ::HideSprite(Revert(index));
 }
+
 }

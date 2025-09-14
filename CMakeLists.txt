@@ -43,6 +43,8 @@ add_subdirectory(cracky)
 add_subdirectory(antiair)
 add_subdirectory(neuras)
 add_subdirectory(mieyen)
+add_subdirectory(lift)
+add_subdirectory(cacorm)
 
 pico_set_program_name(assort "assort")
 pico_set_program_version(assort "1.0")
