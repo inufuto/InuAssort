@@ -11,6 +11,8 @@
 #include "mieyen/Main.h"
 #include "lift/Main.h"
 #include "cacorm/Main.h"
+#include "svellas/Main.h"
+#include "bootskell/Main.h"
 
 static const uint8_t PaletteValues[] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00,
@@ -36,15 +38,15 @@ static int TopIndex;
 static int SelectedIndex;
 
 static const MenuItem MenuItems[] = {
-    { "CACORM   ", &cacorm::Main },
+    { "BOOTSKELL", &bootskell::Main },
     { "CRACKY   ", &cracky::Main },
     { "ANTIAIR  ", &antiair::Main },
     { "NEURAS   ", &neuras::Main },
     { "MIEYEN   ", &mieyen::Main },
     { "LIFT     ", &lift::Main },
     { "CACORM   ", &cacorm::Main },
-    { "ANTIAIR5 ", Dummy },
-    { "ANTIAIR6 ", Dummy },
+    { "SVELLAS  ", &svellas::Main },
+    { "BOOTSKELL", &bootskell::Main },
     { "ANTIAIR7 ", Dummy },
     { "ANTIAIR8 ", Dummy },
     { "ANTIAIR9 ", Dummy },
@@ -96,9 +98,10 @@ void RunMenu()
     Tempo = 120;
     TopIndex = SelectedIndex = 0;
     loop:
+    pVramTop = Vram;
     InitializeColors(PaletteValues);
 	MakeTileMono(0, AsciiPattern, 0x40, 7);
-    memset(Vram, 0, VramWidth * VramHeight);
+    memset(Vram, 0, VramWidth * VramHeight * 2);
     PrintS(Vram + Left / 2 * VramStep, "SELECT TITLE AND PUSH SPACE KEY");
     while (true) {
         ShowMenu();

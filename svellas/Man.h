@@ -1,0 +1,19 @@
+#include "Movable.h"
+
+namespace svellas {
+
+struct ManDirection : Direction {
+    byte key;
+};
+struct Man : Movable {
+    constptr<ManDirection> pDirection;
+};
+
+extern Man Man;
+
+extern void InitMan();
+extern void MoveMan();
+extern void SlideMan(sbyte dx, sbyte dy);
+extern void LooseMan();
+
+}

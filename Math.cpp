@@ -18,7 +18,7 @@ byte Rnd()
     if (RndIndex >= RndCount) {
         RndIndex = 0;
     }
-    return r & 0x0f;
+    return r;
 }
 
 

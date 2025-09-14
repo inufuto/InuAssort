@@ -45,6 +45,8 @@ add_subdirectory(neuras)
 add_subdirectory(mieyen)
 add_subdirectory(lift)
 add_subdirectory(cacorm)
+add_subdirectory(svellas)
+add_subdirectory(bootskell)
 
 pico_set_program_name(assort "assort")
 pico_set_program_version(assort "1.0")

@@ -39,8 +39,8 @@ void tuh_hid_report_received_cb(uint8_t dev_addr, uint8_t instance, const uint8_
     auto bits = 0;
     Stopped = false;
     bool controlKey = kb_report->modifier & (KEYBOARD_MODIFIER_LEFTCTRL | KEYBOARD_MODIFIER_RIGHTCTRL) != 0;
-    auto pMap = KeyMap;
-    for (auto i = 0; i < sizeof(kb_report->keycode); ++i) {
+    for (auto i = 0; i < TU_ARRAY_SIZE(kb_report->keycode); ++i) {
+        auto pMap = KeyMap;
         while (true) {
             auto code = pMap->code;
             if (code == 0) {
@@ -69,5 +69,6 @@ uint8_t ScanKeys()
 
 bool ScanStop() 
 {
+    tuh_task();
     return Stopped;
 }
