@@ -13,6 +13,7 @@
 #include "cacorm/Main.h"
 #include "svellas/Main.h"
 #include "bootskell/Main.h"
+#include "yewdow/Main.h"
 
 static const uint8_t PaletteValues[] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00,
@@ -38,7 +39,7 @@ static int TopIndex;
 static int SelectedIndex;
 
 static const MenuItem MenuItems[] = {
-    { "BOOTSKELL", &bootskell::Main },
+    { "YEWDOW   ", &yewdow::Main },
     { "CRACKY   ", &cracky::Main },
     { "ANTIAIR  ", &antiair::Main },
     { "NEURAS   ", &neuras::Main },
@@ -47,7 +48,7 @@ static const MenuItem MenuItems[] = {
     { "CACORM   ", &cacorm::Main },
     { "SVELLAS  ", &svellas::Main },
     { "BOOTSKELL", &bootskell::Main },
-    { "ANTIAIR7 ", Dummy },
+    { "YEWDOW   ", &yewdow::Main },
     { "ANTIAIR8 ", Dummy },
     { "ANTIAIR9 ", Dummy },
     { "ANTIAIR10", Dummy },

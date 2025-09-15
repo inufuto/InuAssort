@@ -1,0 +1,66 @@
+namespace yewdow {
+
+constexpr auto Char_Space = 0x0;
+constexpr auto Char_Ascii = 0x0;
+constexpr auto Char_Logo = 0x40;
+constexpr auto Char_Fence = 0x50;
+constexpr auto Char_Wall = 0x52;
+constexpr auto Char_Color = 0x56;
+constexpr auto Char_Item = 0x56;
+constexpr auto Char_Item_A = 0x56;
+constexpr auto Char_Item_B = 0x5A;
+constexpr auto Char_Item_C = 0x5E;
+constexpr auto Char_Item_D = 0x62;
+constexpr auto Char_Arrow = 0x66;
+constexpr auto Char_Arrow_Left = 0x66;
+constexpr auto Char_Arrow_Right = 0x6A;
+constexpr auto Char_Arrow_Up = 0x6E;
+constexpr auto Char_Arrow_Down = 0x72;
+constexpr auto Char_Arrow_Null = 0x76;
+constexpr auto Char_Rock = 0x7A;
+constexpr auto Char_Remain = 0x7E;
+constexpr auto Char_End = 0x82;
+
+constexpr auto Pattern_Car = 0;
+constexpr auto Pattern_Car_Left = 0;
+constexpr auto Pattern_Car_Left0 = 0;
+constexpr auto Pattern_Car_Left1 = 1;
+constexpr auto Pattern_Car_Right = 2;
+constexpr auto Pattern_Car_Right0 = 2;
+constexpr auto Pattern_Car_Right1 = 3;
+constexpr auto Pattern_Car_Up = 4;
+constexpr auto Pattern_Car_Up0 = 4;
+constexpr auto Pattern_Car_Up1 = 5;
+constexpr auto Pattern_Car_Down = 6;
+constexpr auto Pattern_Car_Down0 = 6;
+constexpr auto Pattern_Car_Down1 = 7;
+constexpr auto Pattern_Man = 8;
+constexpr auto Pattern_Man_Left = 8;
+constexpr auto Pattern_Man_Left0 = 8;
+constexpr auto Pattern_Man_Left1 = 9;
+constexpr auto Pattern_Man_Right = 10;
+constexpr auto Pattern_Man_Right0 = 10;
+constexpr auto Pattern_Man_Right1 = 11;
+constexpr auto Pattern_Man_Up = 12;
+constexpr auto Pattern_Man_Up0 = 12;
+constexpr auto Pattern_Man_Up1 = 13;
+constexpr auto Pattern_Man_Down = 14;
+constexpr auto Pattern_Man_Down0 = 14;
+constexpr auto Pattern_Man_Down1 = 15;
+constexpr auto Pattern_Monster = 16;
+constexpr auto Pattern_Monster_Left = 16;
+constexpr auto Pattern_Monster_Left0 = 16;
+constexpr auto Pattern_Monster_Left1 = 17;
+constexpr auto Pattern_Monster_Right = 18;
+constexpr auto Pattern_Monster_Right0 = 18;
+constexpr auto Pattern_Monster_Right1 = 19;
+constexpr auto Pattern_Monster_Up = 20;
+constexpr auto Pattern_Monster_Up0 = 20;
+constexpr auto Pattern_Monster_Up1 = 21;
+constexpr auto Pattern_Monster_Down = 22;
+constexpr auto Pattern_Monster_Down0 = 22;
+constexpr auto Pattern_Monster_Down1 = 23;
+constexpr auto Pattern_Point = 24;
+constexpr auto Pattern_End = 28;
+
+}

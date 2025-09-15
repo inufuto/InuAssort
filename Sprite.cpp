@@ -11,7 +11,7 @@ void HideAllSprites()
 }
 
 
-void ShowSprite(uint8_t index, uint8_t x, uint8_t y, uint8_t pattern)
+void ShowSprite(uint8_t index, int16_t x, uint8_t y, uint8_t pattern)
 {
     auto pSprite = SpriteAttributes + index;
     pSprite->x = x >> 1;
