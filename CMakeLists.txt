@@ -48,6 +48,7 @@ add_subdirectory(cacorm)
 add_subdirectory(svellas)
 add_subdirectory(bootskell)
 add_subdirectory(yewdow)
+add_subdirectory(hopman)
 
 pico_set_program_name(assort "assort")
 pico_set_program_version(assort "1.0")
