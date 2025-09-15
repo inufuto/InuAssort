@@ -15,6 +15,7 @@
 #include "bootskell/Main.h"
 #include "yewdow/Main.h"
 #include "hopman/Main.h"
+#include "battlot/Main.h"
 
 static const uint8_t PaletteValues[] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00,
@@ -25,9 +26,9 @@ static const uint8_t PaletteValues[] = {
 	0x80, 0x80, 0x80, 0x80, 0x00, 0x80, 0x80, 0x80,
 };
 
-constexpr auto Top = 4;
+constexpr auto Top = 3;
 constexpr auto Left = 10;
-constexpr auto MenuHeight = 10;
+constexpr auto MenuHeight = 20;
 
 struct MenuItem {
     const char title[20];
@@ -40,7 +41,7 @@ static int TopIndex;
 static int SelectedIndex;
 
 static const MenuItem MenuItems[] = {
-    { "HOPMAN   ", &hopman::Main },
+    { "BATTLOT  ", &battlot::Main },
     { "CRACKY   ", &cracky::Main },
     { "ANTIAIR  ", &antiair::Main },
     { "NEURAS   ", &neuras::Main },
@@ -51,7 +52,7 @@ static const MenuItem MenuItems[] = {
     { "BOOTSKELL", &bootskell::Main },
     { "YEWDOW   ", &yewdow::Main },
     { "HOPMAN   ", &hopman::Main },
-    { "ANTIAIR9 ", Dummy },
+    { "BATTLOT  ", &battlot::Main },
     { "ANTIAIR10", Dummy },
     { "ANTIAIR11", Dummy },
     { "ANTIAIR12", Dummy },
@@ -90,7 +91,7 @@ static void ShowMenu()
         if (position >= MenuHeight) break;
         auto pVram = PrintC(pVramRow, index == SelectedIndex ? '>' : ' ');
         PrintS(pVram, MenuItems[index].title);
-        pVramRow += VramRowSize * 2;
+        pVramRow += VramRowSize * 1;
         ++position;
     }
 }
