@@ -16,6 +16,7 @@
 #include "yewdow/Main.h"
 #include "hopman/Main.h"
 #include "battlot/Main.h"
+#include "ascend/Main.h"
 
 static const uint8_t PaletteValues[] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00,
@@ -41,7 +42,7 @@ static int TopIndex;
 static int SelectedIndex;
 
 static const MenuItem MenuItems[] = {
-    { "BATTLOT  ", &battlot::Main },
+    { "ASCEND   ", &ascend::Main },
     { "CRACKY   ", &cracky::Main },
     { "ANTIAIR  ", &antiair::Main },
     { "NEURAS   ", &neuras::Main },
@@ -53,7 +54,7 @@ static const MenuItem MenuItems[] = {
     { "YEWDOW   ", &yewdow::Main },
     { "HOPMAN   ", &hopman::Main },
     { "BATTLOT  ", &battlot::Main },
-    { "ANTIAIR10", Dummy },
+    { "ASCEND   ", &ascend::Main },
     { "ANTIAIR11", Dummy },
     { "ANTIAIR12", Dummy },
     { "ANTIAIR13", Dummy },
