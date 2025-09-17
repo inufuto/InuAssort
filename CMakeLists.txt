@@ -54,6 +54,7 @@ add_subdirectory(ascend)
 add_subdirectory(mazy2)
 add_subdirectory(osotos)
 add_subdirectory(cavit)
+add_subdirectory(guntus)
 
 pico_set_program_name(assort "assort")
 pico_set_program_version(assort "1.0")

@@ -1,0 +1,6 @@
+namespace guntus {
+
+void Main();
+
+}
+    
