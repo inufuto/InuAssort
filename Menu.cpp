@@ -18,6 +18,7 @@
 #include "battlot/Main.h"
 #include "ascend/Main.h"
 #include "mazy2/Main.h"
+#include "osotos/Main.h"
 
 static const uint8_t PaletteValues[] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00,
@@ -29,7 +30,7 @@ static const uint8_t PaletteValues[] = {
 };
 
 constexpr auto Top = 3;
-constexpr auto Left = 10;
+constexpr auto Left = 15;
 constexpr auto MenuHeight = 20;
 
 struct MenuItem {
@@ -43,7 +44,7 @@ static int TopIndex;
 static int SelectedIndex;
 
 static const MenuItem MenuItems[] = {
-    { "MAZY2    ", &mazy2::Main },
+    { "OSOTOS", &osotos::Main },
     { "CRACKY   ", &cracky::Main },
     { "ANTIAIR  ", &antiair::Main },
     { "NEURAS   ", &neuras::Main },
@@ -57,7 +58,7 @@ static const MenuItem MenuItems[] = {
     { "BATTLOT  ", &battlot::Main },
     { "ASCEND   ", &ascend::Main },
     { "MAZY2    ", &mazy2::Main },
-    { "ANTIAIR12", Dummy },
+    { "OSOTOS", &osotos::Main },
     { "ANTIAIR13", Dummy },
     { "ANTIAIR14", Dummy },
     { "ANTIAIR15", Dummy },
