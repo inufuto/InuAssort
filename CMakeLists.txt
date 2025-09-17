@@ -51,6 +51,7 @@ add_subdirectory(yewdow)
 add_subdirectory(hopman)
 add_subdirectory(battlot)
 add_subdirectory(ascend)
+add_subdirectory(mazy2)
 
 pico_set_program_name(assort "assort")
 pico_set_program_version(assort "1.0")
