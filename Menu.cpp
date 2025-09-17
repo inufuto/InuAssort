@@ -19,6 +19,7 @@
 #include "ascend/Main.h"
 #include "mazy2/Main.h"
 #include "osotos/Main.h"
+#include "cavit/Main.h"
 
 static const uint8_t PaletteValues[] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00,
@@ -44,7 +45,7 @@ static int TopIndex;
 static int SelectedIndex;
 
 static const MenuItem MenuItems[] = {
-    { "OSOTOS", &osotos::Main },
+    { "CAVIT    ", &cavit::Main },
     { "CRACKY   ", &cracky::Main },
     { "ANTIAIR  ", &antiair::Main },
     { "NEURAS   ", &neuras::Main },
@@ -58,8 +59,8 @@ static const MenuItem MenuItems[] = {
     { "BATTLOT  ", &battlot::Main },
     { "ASCEND   ", &ascend::Main },
     { "MAZY2    ", &mazy2::Main },
-    { "OSOTOS", &osotos::Main },
-    { "ANTIAIR13", Dummy },
+    { "OSOTOS   ", &osotos::Main },
+    { "CAVIT    ", &cavit::Main },
     { "ANTIAIR14", Dummy },
     { "ANTIAIR15", Dummy },
     { "ANTIAIR16", Dummy },

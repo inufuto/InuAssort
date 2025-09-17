@@ -31,7 +31,7 @@ static volatile int yMod;
 uint8_t Vram[VramWidth * VramHeight * PageCount];
 uint8_t* pVramTop = Vram;
 
-uint8_t TilePattern[SpritePatternSize * 256];
+uint8_t TilePattern[TilePatternSize * 256];
 uint8_t SpritePattern[SpritePatternSize * 64];
 SpriteAttribute SpriteAttributes[MaxSpriteCount];
 
@@ -242,6 +242,8 @@ void InitializeColors(const uint8_t* pPaletteValues)
 
 uint8_t MakeTileMono(uint8_t c, const uint8_t* pSource, uint8_t count, uint8_t color)
 {
+    auto foregroundColor = color & 0x0f;
+    auto backgroundColor = (color >> 4) & 0x0f;
     auto pDestination = TilePattern + TilePatternSize * c;
     while (count-- > 0) {
         for (auto y0 = 0; y0 < TileHeight; y0 += 2) {
@@ -253,7 +255,10 @@ uint8_t MakeTileMono(uint8_t c, const uint8_t* pSource, uint8_t count, uint8_t c
                     for (auto x1 = 0; x1 < 2; ++x1) {
                         destination <<=4;
                         if ((source & bit) != 0) {
-                            destination |= color;
+                            destination |= foregroundColor;
+                        }
+                        else {
+                            destination |= backgroundColor;
                         }
                         bit >>= 1;
                     }
