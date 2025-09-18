@@ -21,6 +21,7 @@
 #include "osotos/Main.h"
 #include "cavit/Main.h"
 #include "guntus/Main.h"
+#include "aerial/Main.h"
 
 static const uint8_t PaletteValues[] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00,
@@ -46,7 +47,7 @@ static int TopIndex;
 static int SelectedIndex;
 
 static const MenuItem MenuItems[] = {
-    { "GUNTUS   ", &guntus::Main },
+    { "AERIAL   ", &aerial::Main },
     { "CRACKY   ", &cracky::Main },
     { "ANTIAIR  ", &antiair::Main },
     { "NEURAS   ", &neuras::Main },
@@ -63,7 +64,7 @@ static const MenuItem MenuItems[] = {
     { "OSOTOS   ", &osotos::Main },
     { "CAVIT    ", &cavit::Main },
     { "GUNTUS   ", &guntus::Main },
-    { "ANTIAIR15", Dummy },
+    { "AERIAL   ", &aerial::Main },
     { "ANTIAIR16", Dummy },
     { "ANTIAIR17", Dummy },
 };

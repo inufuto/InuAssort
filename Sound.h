@@ -32,6 +32,7 @@ constexpr auto N4P = N4 * 3 / 2;
 constexpr auto N2 = N4 * 2;
 constexpr auto N2P = N2 * 3 / 2;
 constexpr auto N1 = N2 * 2;
+constexpr auto N16 = N8 / 2;
 
 constexpr auto E2 = 1;
 constexpr auto F2 = 2;
