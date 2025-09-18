@@ -56,6 +56,7 @@ add_subdirectory(osotos)
 add_subdirectory(cavit)
 add_subdirectory(guntus)
 add_subdirectory(aerial)
+add_subdirectory(ruptus)
 
 pico_set_program_name(assort "assort")
 pico_set_program_version(assort "1.0")

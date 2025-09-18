@@ -22,6 +22,7 @@
 #include "cavit/Main.h"
 #include "guntus/Main.h"
 #include "aerial/Main.h"
+#include "ruptus/Main.h"
 
 static const uint8_t PaletteValues[] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00,
@@ -47,7 +48,7 @@ static int TopIndex;
 static int SelectedIndex;
 
 static const MenuItem MenuItems[] = {
-    { "AERIAL   ", &aerial::Main },
+    { "RUPTUS   ", &ruptus::Main },
     { "CRACKY   ", &cracky::Main },
     { "ANTIAIR  ", &antiair::Main },
     { "NEURAS   ", &neuras::Main },
@@ -65,7 +66,7 @@ static const MenuItem MenuItems[] = {
     { "CAVIT    ", &cavit::Main },
     { "GUNTUS   ", &guntus::Main },
     { "AERIAL   ", &aerial::Main },
-    { "ANTIAIR16", Dummy },
+    { "RUPTUS   ", &ruptus::Main },
     { "ANTIAIR17", Dummy },
 };
 constexpr auto ItemCount = sizeof(MenuItems) / sizeof(MenuItem);
