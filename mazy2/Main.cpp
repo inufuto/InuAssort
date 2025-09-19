@@ -25,7 +25,6 @@ byte StageTime;
 byte HeldKnifeCount;
 static byte Clock;
 
-void _deb(){}
 
 void Main()
 {

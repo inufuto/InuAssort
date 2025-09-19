@@ -25,7 +25,6 @@ byte ItemCount;
 static byte Clock;
 static sbyte monsterNum;
 
-extern void _deb();
 void Main()
 {
     InitVram();

@@ -58,6 +58,7 @@ add_subdirectory(guntus)
 add_subdirectory(aerial)
 add_subdirectory(ruptus)
 add_subdirectory(impetus)
+add_subdirectory(mazy)
 
 pico_set_program_name(assort "assort")
 pico_set_program_version(assort "1.0")

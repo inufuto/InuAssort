@@ -24,6 +24,7 @@
 #include "aerial/Main.h"
 #include "ruptus/Main.h"
 #include "impetus/Main.h"
+#include "mazy/Main.h"
 
 static const uint8_t PaletteValues[] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00,
@@ -49,26 +50,26 @@ static int TopIndex;
 static int SelectedIndex;
 
 static const MenuItem MenuItems[] = {
-    { "IMPETUS  ", &impetus::Main },
-    { "CRACKY   ", &cracky::Main },
-    { "ANTIAIR  ", &antiair::Main },
+    { "MAZY     ", &mazy::Main },
     { "NEURAS   ", &neuras::Main },
-    { "MIEYEN   ", &mieyen::Main },
-    { "LIFT     ", &lift::Main },
-    { "CACORM   ", &cacorm::Main },
-    { "SVELLAS  ", &svellas::Main },
-    { "BOOTSKELL", &bootskell::Main },
-    { "YEWDOW   ", &yewdow::Main },
-    { "HOPMAN   ", &hopman::Main },
-    { "BATTLOT  ", &battlot::Main },
-    { "ASCEND   ", &ascend::Main },
-    { "MAZY2    ", &mazy2::Main },
-    { "OSOTOS   ", &osotos::Main },
-    { "CAVIT    ", &cavit::Main },
-    { "GUNTUS   ", &guntus::Main },
-    { "AERIAL   ", &aerial::Main },
     { "RUPTUS   ", &ruptus::Main },
+    { "BATTLOT  ", &battlot::Main },
+    { "CAVIT    ", &cavit::Main },
     { "IMPETUS  ", &impetus::Main },
+    { "BOOTSKELL", &bootskell::Main },
+    { "AERIAL   ", &aerial::Main },
+    { "LIFT     ", &lift::Main },
+    { "ASCEND   ", &ascend::Main },
+    { "CACORM   ", &cacorm::Main },
+    { "GUNTUS   ", &guntus::Main },
+    { "CRACKY   ", &cracky::Main },
+    { "HOPMAN   ", &hopman::Main },
+    { "YEWDOW   ", &yewdow::Main },
+    { "ANTIAIR  ", &antiair::Main },
+    { "OSOTOS   ", &osotos::Main },
+    { "MIEYEN   ", &mieyen::Main },
+    { "MAZY2    ", &mazy2::Main },
+    { "SVELLAS  ", &svellas::Main },
 };
 constexpr auto ItemCount = sizeof(MenuItems) / sizeof(MenuItem);
 

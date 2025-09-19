@@ -136,7 +136,6 @@ void Title()
     //         pVram = Put(pVram, c);
     //         ++c;
     //         if ((c & 0x0f) == 0) {
-    //             _deb();
     //             pVram += VramRowSize - 16 * VramStep;
     //         }
     //     }
