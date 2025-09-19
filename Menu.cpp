@@ -5,6 +5,7 @@
 #include "ScanKeys.h"
 #include "Sound.h"
 #include "Sprite.h"
+#include "Timer.h"
 #include "cracky/Main.h"
 #include "antiair/Main.h"
 #include "neuras/Main.h"
@@ -107,6 +108,7 @@ static void ShowMenu()
 
 void RunMenu()
 {
+    constexpr auto WaitFactor = 20;
     Tempo = 120;
     TopIndex = SelectedIndex = 0;
     loop:
@@ -115,9 +117,10 @@ void RunMenu()
 	MakeTileMono(0, AsciiPattern, 0x40, 7);
     memset(Vram, 0, VramWidth * VramHeight * 2);
     PrintS(Vram + Left / 2 * VramStep, "SELECT TITLE AND PUSH SPACE KEY");
+    bool repeating = false;
     while (true) {
         ShowMenu();
-        while (ScanKeys() != 0);
+        while (ScanKeys() != 0 && TimerCount < WaitFactor && !repeating);
         while (true) {
             int newIndex = SelectedIndex;
             auto key = ScanKeys();
@@ -136,7 +139,9 @@ void RunMenu()
                     if (SelectedIndex - (MenuHeight - 1) > TopIndex) {
                         TopIndex = SelectedIndex - (MenuHeight - 1);
                     }
+                    repeating = repeating || TimerCount >= WaitFactor;
                     Sound_Beep();
+                    TimerCount = 0;
                     break;
                 }
             }
@@ -147,6 +152,8 @@ void RunMenu()
                 HideAllSprites();
                 goto loop;
             }
+            repeating = false;
+            TimerCount = 0;
         }
     }
 }
