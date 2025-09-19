@@ -2,3 +2,5 @@ build
 !.vscode/*
 *.dot8
 *.xlsx
+*.tvmw7
+*.mp4
