@@ -31,7 +31,7 @@ struct ColorElement {
 extern const uint8_t AsciiPattern[];
 extern const uint8_t LogoPattern[];
 
-static constexpr auto MaxSpriteCount = 32;
+static constexpr auto MaxSpriteCount = 40;
 static constexpr auto MaxHorizontalSpriteCount = 8;
 struct SpriteAttribute {
     uint8_t y;

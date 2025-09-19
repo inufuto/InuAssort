@@ -23,6 +23,7 @@
 #include "guntus/Main.h"
 #include "aerial/Main.h"
 #include "ruptus/Main.h"
+#include "impetus/Main.h"
 
 static const uint8_t PaletteValues[] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00,
@@ -38,7 +39,7 @@ constexpr auto Left = 15;
 constexpr auto MenuHeight = 20;
 
 struct MenuItem {
-    const char title[20];
+    const char title[10];
     void (*entry)();
 };
 
@@ -48,7 +49,7 @@ static int TopIndex;
 static int SelectedIndex;
 
 static const MenuItem MenuItems[] = {
-    { "RUPTUS   ", &ruptus::Main },
+    { "IMPETUS  ", &impetus::Main },
     { "CRACKY   ", &cracky::Main },
     { "ANTIAIR  ", &antiair::Main },
     { "NEURAS   ", &neuras::Main },
@@ -67,7 +68,7 @@ static const MenuItem MenuItems[] = {
     { "GUNTUS   ", &guntus::Main },
     { "AERIAL   ", &aerial::Main },
     { "RUPTUS   ", &ruptus::Main },
-    { "ANTIAIR17", Dummy },
+    { "IMPETUS  ", &impetus::Main },
 };
 constexpr auto ItemCount = sizeof(MenuItems) / sizeof(MenuItem);
 

@@ -50,11 +50,11 @@ void InitFighter(byte x, byte y)
 
 static void Destroy()
 {
-    // Sound_LargeBang();
+    Sound_LargeBang();
     StartBang(FighterX, FighterY, true);
     HideSprite(Sprite_Fighter);
     HideSprite(Sprite_MapPoint);
-    Sound_Loose();
+    // Sound_Loose();
     FighterDyingCount = 60;
 }
 
